@@ -1,0 +1,52 @@
+include <bits/stdc++.h>
+using namespace std;
+
+struct Workshop {
+    int start;
+    int duration;
+    int end;
+};
+
+bool compare(Workshop a, Workshop b) {
+    return a.end < b.end;
+}
+
+int maxWorkshops(vector<int>& start_time, vector<int>& duration) {
+    int n = start_time.size();
+    vector<Workshop> workshops(n);
+
+    for (int i = 0; i < n; i++) {
+        workshops[i].start = start_time[i];
+        workshops[i].duration = duration[i];
+        workshops[i].end = start_time[i] + duration[i];
+    }
+
+    sort(workshops.begin(), workshops.end(), compare);
+
+    int count = 0, current_end = 0;
+    for (int i = 0; i < n; i++) {
+        if (workshops[i].start >= current_end) {
+            count++;
+            current_end = workshops[i].end;
+        }
+    }
+
+    return count;
+}
+
+int main() {
+    int n;
+    cout << "Enter number of workshops: ";
+    cin >> n;
+
+    vector<int> start_time(n), duration(n);
+    cout << "Enter start times: ";
+    for (int i = 0; i < n; i++) cin >> start_time[i];
+    cout << "Enter durations: ";
+    for (int i = 0; i < n; i++) cin >> duration[i];
+
+    cout << "Maximum workshops that can be attended: "
+         << maxWorkshops(start_time, duration) << endl;
+
+    return 0;
+}
